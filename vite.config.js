@@ -10,9 +10,6 @@ export default defineConfig({
         impressum: resolve(__dirname, 'impressum.html'),
         datenschutz: resolve(__dirname, 'datenschutz.html'),
       },
-      output: {
-        manualChunks: { three: ['three'] },
-      },
     },
   },
 });

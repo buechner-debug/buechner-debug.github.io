@@ -2,140 +2,131 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christopher Büchner — KI-Engineer</title>
-  <meta name="description" content="Christopher Büchner · KI-Automation mit n8n und Sprachmodellen. Auf dem Weg zum KI-Engineer." />
-  <meta property="og:title" content="Christopher Büchner — KI-Engineer" />
-  <meta property="og:description" content="KI-Automation mit n8n und Sprachmodellen. Auf dem Weg zum KI-Engineer." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Christopher Büchner · KI-Automation</title>
+  <meta name="description" content="Christopher Büchner baut KI-Automationen mit n8n und Sprachmodellen. Über zehn Jahre IT-Praxis, nächstes Ziel: KI-Engineer." />
+  <meta property="og:title" content="Christopher Büchner · KI-Automation" />
+  <meta property="og:description" content="Automationen, die Routinearbeit übernehmen. Mit n8n und Sprachmodellen." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://buechner-debug.github.io" />
-  <link rel="canonical" href="https://buechner-debug.github.io" />
+  <meta property="og:url" content="https://buechner-debug.github.io/" />
+  <link rel="canonical" href="https://buechner-debug.github.io/" />
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)" />
   <script type="module" src="/src/js/main.js"></script>
 </head>
 <body>
-  <!-- Preloader -->
-  <div id="preloader" aria-hidden="true">
-    <span class="preloader__text">CB</span>
-  </div>
+  <a class="skip" href="#main" data-i18n="nav.skip">Zum Inhalt</a>
 
-  <!-- GL Canvas -->
-  <canvas id="gl-stage" aria-hidden="true"></canvas>
-
-  <!-- Navigation -->
-  <header class="nav" role="banner">
-    <a href="/" class="nav__logo" aria-label="Christopher Büchner">CB</a>
-    <nav class="nav__links" aria-label="Hauptnavigation">
-      <a href="#can" data-i18n="nav.can">Können</a>
-      <a href="#goal" data-i18n="nav.goal">Ziel</a>
-      <a href="#stack" data-i18n="nav.stack">Stack</a>
-      <a href="#contact" data-i18n="nav.contact">Kontakt</a>
-    </nav>
-    <div class="nav__actions">
-      <button class="lang-switch" data-lang="en" aria-label="Switch to English">EN</button>
-      <button class="nav__burger" aria-label="Menü öffnen" aria-expanded="false">
-        <span></span><span></span>
-      </button>
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <a href="#main" class="brand">Christopher Büchner</a>
+      <nav class="bar__nav" aria-label="Hauptnavigation">
+        <a href="#can" data-i18n="nav.can">Können</a>
+        <a href="#goal" data-i18n="nav.goal">Ziel</a>
+        <a href="#contact" data-i18n="nav.contact">Kontakt</a>
+      </nav>
+      <button type="button" class="lang" id="lang" aria-label="Switch to English">EN</button>
     </div>
   </header>
 
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" aria-hidden="true">
-    <nav aria-label="Mobile Navigation">
-      <a href="#can" data-i18n="nav.can">Können</a>
-      <a href="#goal" data-i18n="nav.goal">Ziel</a>
-      <a href="#stack" data-i18n="nav.stack">Stack</a>
-      <a href="#contact" data-i18n="nav.contact">Kontakt</a>
-    </nav>
-  </div>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow" data-i18n="hero.eyebrow">KI-Automation · Bad Lauchstädt</p>
+          <h1 data-i18n="hero.title">Ich baue Automationen, die Routinearbeit übernehmen.</h1>
+          <p class="lede" data-i18n="hero.lede">Mit n8n und Sprachmodellen. Dahinter stehen über zehn Jahre IT-Praxis. Mein nächstes Ziel: KI-Engineer.</p>
+          <div class="actions">
+            <a class="btn btn--solid" href="#contact" data-i18n="hero.cta">Schreib mir</a>
+            <a class="btn btn--line" href="https://github.com/buechner-debug" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
 
-  <main>
-    <section id="hero" class="hero">
-      <div class="container">
-        <h1 class="hero__name">Christopher Büchner</h1>
-        <p class="hero__subtitle" data-i18n="hero.subtitle">KI-Automation · auf dem Weg zum KI-Engineer</p>
-        <p class="hero__tagline" data-i18n="hero.tagline">Ich baue Automationen, die Routinearbeit übernehmen.</p>
-        <a href="#contact" class="btn btn--primary" data-i18n="hero.cta">Kontakt aufnehmen</a>
+        <figure class="flow" id="flow" aria-labelledby="flow-title">
+          <figcaption class="flow__head">
+            <span class="flow__tag" data-i18n="flow.tag">Beispiel</span>
+            <span id="flow-title" class="flow__title" data-i18n="flow.title">Posteingang sortieren</span>
+          </figcaption>
+
+          <p class="flow__hint" id="flow-hint" data-i18n="flow.hint">E-Mail wählen und durchlaufen lassen:</p>
+          <div class="flow__inputs" role="radiogroup" aria-labelledby="flow-hint" id="flow-inputs"></div>
+
+          <ol class="flow__chain">
+            <li class="node" data-step="0">
+              <span class="node__kind" data-i18n="flow.n0k">Trigger</span>
+              <span class="node__name" data-i18n="flow.n0">Neue E-Mail</span>
+              <span class="node__state" aria-hidden="true"></span>
+            </li>
+            <li class="node" data-step="1">
+              <span class="node__kind" data-i18n="flow.n1k">KI</span>
+              <span class="node__name" data-i18n="flow.n1">Anliegen erkennen</span>
+              <span class="node__state" aria-hidden="true"></span>
+            </li>
+            <li class="node" data-step="2">
+              <span class="node__kind" data-i18n="flow.n2k">Weiche</span>
+              <span class="node__name" data-i18n="flow.n2">Nach Kategorie</span>
+              <span class="node__state" aria-hidden="true"></span>
+            </li>
+          </ol>
+
+          <div class="flow__branches" id="flow-branches"></div>
+
+          <ol class="flow__log" id="flow-log" aria-live="polite"></ol>
+        </figure>
       </div>
     </section>
 
-    <section id="can" class="services">
-      <div class="container">
-        <h2 class="section-label" data-i18n="can.label">Was ich kann</h2>
-        <div class="services__grid">
-          <article class="card">
-            <h3 data-i18n="can.automation.title">KI-Automation mit n8n</h3>
-            <p data-i18n="can.automation.desc">Abläufe analysieren und als Workflow umsetzen: E-Mails, Formulare, Daten zwischen Tools. Mit Sprachmodellen dort, wo sie wirklich helfen.</p>
+    <section class="block" id="can" aria-labelledby="can-title">
+      <div class="wrap">
+        <h2 id="can-title" data-i18n="can.title">Was ich kann</h2>
+        <div class="skills">
+          <article class="skill">
+            <h3 data-i18n="can.a.title">KI-Automation</h3>
+            <p data-i18n="can.a.text">Abläufe aufnehmen, vereinfachen und als Workflow bauen: E-Mails, Formulare, Daten zwischen Tools. Sprachmodelle setze ich dort ein, wo Regeln allein nicht reichen.</p>
+            <p class="tools">n8n · Python · Sprachmodelle</p>
           </article>
-          <article class="card">
-            <h3 data-i18n="can.web.title">Web-Entwicklung</h3>
-            <p data-i18n="can.web.desc">Websites und kleine Anwendungen mit React, Next.js und Node.js.</p>
+          <article class="skill">
+            <h3 data-i18n="can.b.title">Web-Entwicklung</h3>
+            <p data-i18n="can.b.text">Websites und kleine Anwendungen, inklusive dieser Seite.</p>
+            <p class="tools">React · Next.js · Node.js · SQL</p>
           </article>
-          <article class="card">
-            <h3 data-i18n="can.it.title">IT-Praxis</h3>
-            <p data-i18n="can.it.desc">Über zehn Jahre Support und Administration unter Windows und Linux. Ich kenne die Stellen, an denen es im Alltag hakt.</p>
+          <article class="skill">
+            <h3 data-i18n="can.c.title">IT-Praxis</h3>
+            <p data-i18n="can.c.text">Über zehn Jahre Support und Administration. Ich weiß, wo der Alltag in Firmen hakt, und baue Lösungen, die dort auch laufen.</p>
+            <p class="tools">Windows · Linux · Git</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="goal" class="about">
-      <div class="container">
-        <h2 class="section-label" data-i18n="goal.label">Wohin ich will</h2>
-        <div class="about__content" data-reveal>
-          <p data-i18n="goal.text">Ich werde KI-Engineer. Als Nächstes baue ich Agenten, die Sprachmodelle mit echten Systemen verbinden und im Betrieb zuverlässig laufen.</p>
+    <section class="block block--goal" id="goal" aria-labelledby="goal-title">
+      <div class="wrap goal">
+        <h2 id="goal-title" data-i18n="goal.title">Wohin ich will</h2>
+        <div>
+          <p class="goal__text" data-i18n="goal.text">Ich werde KI-Engineer. Als Nächstes baue ich Agenten, die Sprachmodelle mit echten Systemen verbinden und im Betrieb zuverlässig laufen.</p>
+          <a class="more" href="https://github.com/buechner-debug" target="_blank" rel="noopener noreferrer" data-i18n="goal.link">Arbeitsstand auf GitHub</a>
         </div>
       </div>
     </section>
 
-    <section id="stack" class="skills">
-      <div class="container">
-        <h2 class="section-label" data-i18n="stack.label">Stack</h2>
-        <ul class="skills__tags" data-reveal>
-          <li class="tag">n8n</li>
-          <li class="tag">Python</li>
-          <li class="tag">JavaScript</li>
-          <li class="tag">Node.js</li>
-          <li class="tag">React</li>
-          <li class="tag">Next.js</li>
-          <li class="tag">SQL</li>
-          <li class="tag">Git</li>
-          <li class="tag">Linux</li>
-          <li class="tag">Cursor AI</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="contact" class="contact">
-      <div class="container">
-        <h2 class="section-label" data-i18n="contact.label">Kontakt</h2>
-        <p class="contact__intro" data-i18n="contact.intro">Ein Ablauf, der sich automatisieren ließe? Schreib mir.</p>
-        <p class="contact__direct"><a href="mailto:christopher.buechner@protonmail.com">christopher.buechner@protonmail.com</a></p>
-        <form id="contact-form" class="contact__form">
-          <div class="form-group">
-            <label for="name" data-i18n="contact.name">Name</label>
-            <input type="text" id="name" name="name" autocomplete="name" required />
-          </div>
-          <div class="form-group">
-            <label for="email" data-i18n="contact.email">E-Mail</label>
-            <input type="email" id="email" name="email" autocomplete="email" required />
-          </div>
-          <div class="form-group">
-            <label for="message" data-i18n="contact.message">Nachricht</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
-          </div>
-          <button type="submit" class="btn btn--primary" data-i18n="contact.send">E-Mail öffnen</button>
-        </form>
+    <section class="block block--contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact">
+        <h2 id="contact-title" data-i18n="contact.title">Ein Ablauf, der sich automatisieren ließe?</h2>
+        <p data-i18n="contact.text">Schreib mir kurz, worum es geht. Ich melde mich mit einer ehrlichen Einschätzung.</p>
+        <div class="contact__row">
+          <a class="mail" href="mailto:christopher.buechner@protonmail.com">christopher.buechner@protonmail.com</a>
+          <button type="button" class="btn btn--line btn--small" id="copy" data-i18n="contact.copy">Adresse kopieren</button>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <span class="footer__copy">&copy; 2026 Christopher Büchner</span>
-      <nav class="footer__links">
-        <a href="/impressum.html" data-i18n="footer.impressum">Impressum</a>
-        <a href="/datenschutz.html" data-i18n="footer.privacy">Datenschutz</a>
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <span>© 2026 Christopher Büchner</span>
+      <nav class="foot__nav" aria-label="Rechtliches">
+        <a href="/impressum.html" data-i18n="foot.imprint">Impressum</a>
+        <a href="/datenschutz.html" data-i18n="foot.privacy">Datenschutz</a>
         <a href="https://github.com/buechner-debug" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>

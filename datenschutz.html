@@ -2,19 +2,21 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Datenschutzerklärung — Christopher Büchner</title>
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="https://buechner-debug.github.io/datenschutz.html" />
   <script type="module" src="/src/js/main.js"></script>
 </head>
 <body>
-  <header class="nav" role="banner">
-    <a href="/" class="nav__logo" aria-label="Zurück zur Startseite">CB</a>
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <a href="/" class="brand">Christopher Büchner</a>
+    </div>
   </header>
 
   <main class="legal">
-    <div class="container">
+    <div class="wrap">
       <h1>Datenschutzerklärung</h1>
 
       <h2>1. Verantwortlicher</h2>
@@ -33,12 +35,12 @@
 
       <h2>3. Keine Cookies, kein Tracking</h2>
       <p>
-        Diese Website verwendet keine Cookies, kein Tracking, keine Analytics und keine Drittanbieter-Dienste. Alle Schriftarten sind lokal eingebunden.
+        Diese Website verwendet keine Cookies, kein Tracking, keine Analytics und keine Drittanbieter-Dienste. Alle Schriftarten werden von dieser Website selbst ausgeliefert, nicht von Google oder anderen Anbietern.
       </p>
 
-      <h2>4. Kontaktformular</h2>
+      <h2>4. Kontakt per E-Mail</h2>
       <p>
-        Das Kontaktformular nutzt einen <code>mailto:</code>-Link. Beim Absenden öffnet sich Ihr E-Mail-Programm. Es werden keine Daten auf einem Server gespeichert — die Nachricht verbleibt in Ihrem E-Mail-Client, bis Sie sie selbst absenden.
+        Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Angaben (Name, E-Mail-Adresse, Inhalt der Nachricht) ausschließlich, um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um einen möglichen Auftrag geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Die Nachrichten lösche ich, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.
       </p>
 
       <h2>5. Ihre Rechte</h2>
@@ -53,12 +55,13 @@
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <span class="footer__copy">&copy; 2026 Christopher Büchner</span>
-      <nav class="footer__links">
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <span>© 2026 Christopher Büchner</span>
+      <nav class="foot__nav" aria-label="Rechtliches">
         <a href="/">Startseite</a>
         <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
       </nav>
     </div>
   </footer>

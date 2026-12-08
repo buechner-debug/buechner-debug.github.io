@@ -4,30 +4,27 @@ import en from './locales/en.js';
 const dictionaries = { de, en };
 let current = 'de';
 
-function resolve(obj, path) {
-  return path.split('.').reduce((acc, key) => acc?.[key], obj);
-}
+const resolve = (obj, path) => path.split('.').reduce((acc, key) => acc?.[key], obj);
 
 function apply(lang) {
   current = lang;
   const dict = dictionaries[lang];
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const val = resolve(dict, el.dataset.i18n);
-    if (val) el.textContent = val;
+    if (typeof val === 'string') el.textContent = val;
   });
   document.documentElement.lang = lang;
+  const btn = document.getElementById('lang');
+  if (btn) {
+    btn.textContent = lang === 'de' ? 'EN' : 'DE';
+    btn.setAttribute('aria-label', lang === 'de' ? 'Switch to English' : 'Auf Deutsch umschalten');
+  }
+  document.dispatchEvent(new CustomEvent('langchange', { detail: dict }));
 }
 
 export function init() {
-  const btn = document.querySelector('.lang-switch');
-  if (!btn) return;
-
-  btn.addEventListener('click', () => {
-    const next = current === 'de' ? 'en' : 'de';
-    apply(next);
-    btn.textContent = next === 'de' ? 'EN' : 'DE';
-    btn.dataset.lang = current === 'de' ? 'en' : 'de';
-  });
+  document.getElementById('lang')?.addEventListener('click', () => apply(current === 'de' ? 'en' : 'de'));
 }
 
-export function getLang() { return current; }
+export const getDict = () => dictionaries[current];
+export const getLang = () => current;
