@@ -1,315 +1,124 @@
-<title>KI-Engineer Intro</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@300;400;600;700&family=DM+Mono&display=swap">
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Reel 1 · Intro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=block">
 <style>
+  /* 1080x1920 reel in the website's look: dot-grid paper, indigo accent, green only for "done". */
   :root {
-    --bg: #08090b;
-    --fg: #e2e4e9;
-    --accent: #c8ff4d;
-    --plasma: #6e7bff;
-    --muted: #8b8f9a;
-    --surface: #111318;
-    color-scheme: dark;
+    --paper: #f4f5f7; --surface: #ffffff; --ink: #15171c; --ink-2: #4a4f5c;
+    --line: #dcdfe5; --dot: #c5cad3; --accent: #4553d1; --accent-soft: #e7e9fb; --ok: #17804a;
+    --f-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --f-body: 'IBM Plex Sans', system-ui, sans-serif;
+    --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    color-scheme: light;
   }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #08090b;
-      --fg: #e2e4e9;
-      --accent: #c8ff4d;
-      --plasma: #6e7bff;
-      --muted: #8b8f9a;
-      --surface: #111318;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="light"] {
-    --bg: #08090b;
-    --fg: #e2e4e9;
-    --accent: #c8ff4d;
-    --plasma: #6e7bff;
-    --muted: #8b8f9a;
-    --surface: #111318;
-    color-scheme: dark;
-  }
-
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    margin: 0;
-    overflow: hidden;
-    font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
-  }
-
-
+  html, body { margin: 0; background: var(--paper); overflow: hidden; }
   .reel {
-    width: 1080px;
-    height: 1920px;
-    position: relative;
-    overflow: hidden;
-    background: var(--bg);
+    width: 1080px; height: 1920px; position: relative; overflow: hidden;
+    background: var(--paper);
+    background-image: radial-gradient(var(--dot) 2px, transparent 2.4px);
+    background-size: 44px 44px;
+    color: var(--ink); font-family: var(--f-body);
     transform-origin: top left;
   }
-
-  canvas#particles {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .content {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 80px;
-    z-index: 2;
-  }
-
-  .initials {
-    font-family: 'Instrument Serif', Georgia, serif;
-    font-size: 200px;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    opacity: 0;
-    transform: scale(0.8);
-    color: var(--fg);
-  }
-
-  .line {
-    width: 100px;
-    height: 2px;
-    background: var(--accent);
-    margin: 50px 0;
-    transform: scaleX(0);
-  }
-
-  .name {
-    font-family: 'Instrument Serif', Georgia, serif;
-    font-size: 108px;
-    font-weight: 400;
-    text-align: center;
-    opacity: 0;
-    transform: translateY(30px);
-    letter-spacing: -0.02em;
-  }
-
-  .role {
-    font-family: 'DM Mono', monospace;
-    font-size: 40px;
-    font-weight: 300;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    margin-top: 20px;
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  .tagline {
-    font-size: 54px;
-    font-weight: 300;
-    color: var(--muted);
-    text-align: center;
-    max-width: 900px;
-    line-height: 1.35;
-    margin-top: 80px;
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  .skills-row {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 60px;
-    max-width: 920px;
-  }
-
-  .skill-pill {
-    font-size: 34px;
-    font-weight: 400;
-    padding: 16px 36px;
-    border: 1px solid var(--muted);
-    border-radius: 100px;
-    color: var(--muted);
-    opacity: 0;
-    transform: scale(0.8);
-    white-space: nowrap;
-  }
-
-  .cta-bar {
-    position: absolute;
-    bottom: 120px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  .cta-text {
-    font-size: 26px;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .cta-url {
-    font-size: 30px;
-    color: var(--accent);
-    font-weight: 600;
-    margin-top: 10px;
-  }
-
-  .phase { display: none; }
-  .phase.active { display: flex; }
+  .scene { position: absolute; left: 96px; right: 96px; top: 300px; bottom: 420px; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { margin: 0; font: 500 34px/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .name { margin: 36px 0 0; font: 600 132px/0.98 var(--f-display); letter-spacing: -0.03em; }
+  .rule { height: 6px; width: 180px; background: var(--ink); margin-top: 56px; transform-origin: left; }
+  .head { margin: 0; font: 600 104px/1.04 var(--f-display); letter-spacing: -0.03em; }
+  .head .w { display: inline-block; }
+  .rows { display: grid; gap: 34px; }
+  .row { background: var(--surface); border: 2px solid var(--line); border-radius: 22px; padding: 38px 42px; }
+  .row h3 { margin: 0; font: 600 56px/1.1 var(--f-display); letter-spacing: -0.02em; }
+  .row p { margin: 14px 0 0; font: 400 34px/1.4 var(--f-mono); color: var(--ink-2); }
+  .label { margin: 0 0 40px; font: 500 32px/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+  .goal { margin: 0; font: 600 112px/1.02 var(--f-display); letter-spacing: -0.03em; }
+  .goal em { font-style: normal; color: var(--accent); }
+  .url { margin-top: 64px; display: inline-flex; align-self: flex-start; font: 500 40px/1 var(--f-mono); color: var(--surface); background: var(--accent); padding: 26px 34px; border-radius: 16px; }
+  .sig { position: absolute; left: 96px; right: 96px; bottom: 420px; display: flex; justify-content: space-between; font: 500 30px/1 var(--f-mono); color: var(--ink-2); }
 </style>
-
+</head>
+<body>
 <div class="reel" id="reel">
-  <canvas id="particles"></canvas>
+  <section class="scene" id="s1">
+    <p class="eyebrow" id="s1e">KI-Automation</p>
+    <h1 class="name" id="s1n">Christopher<br>Büchner</h1>
+    <div class="rule" id="s1r"></div>
+  </section>
 
-  <div class="content" id="scene-intro">
-    <div class="initials" id="initials">CB</div>
-    <div class="line" id="line1"></div>
-    <div class="name" id="name1">Christopher Büchner</div>
-    <div class="role" id="role1">KI-Automation</div>
-  </div>
+  <section class="scene" id="s2">
+    <h2 class="head" id="s2h"></h2>
+  </section>
 
-  <div class="content" id="scene-what" style="display:none">
-    <div class="tagline" id="tagline1" style="margin-top:0;font-size:64px;color:var(--fg);font-weight:400;font-family:'Instrument Serif',serif">Was ich mache</div>
-    <div class="line" id="line2" style="margin:40px 0"></div>
-    <div class="tagline" id="tagline2" style="margin-top:0">Ich baue Automationen, die Routinearbeit übernehmen.</div>
-    <div class="skills-row" id="skills1">
-      <span class="skill-pill">n8n</span>
-      <span class="skill-pill">Sprachmodelle</span>
-      <span class="skill-pill">Python</span>
-      <span class="skill-pill">Node.js</span>
-      <span class="skill-pill">React</span>
+  <section class="scene" id="s3">
+    <p class="label" id="s3l">Was ich kann</p>
+    <div class="rows">
+      <div class="row"><h3>KI-Automation</h3><p>n8n · Python · Sprachmodelle</p></div>
+      <div class="row"><h3>Web-Entwicklung</h3><p>React · Next.js · Node.js</p></div>
+      <div class="row"><h3>IT-Praxis</h3><p>10+ Jahre Support &amp; Administration</p></div>
     </div>
-  </div>
+  </section>
 
-  <div class="content" id="scene-cta" style="display:none">
-    <div class="initials" id="initials2" style="font-size:140px;color:var(--accent)">CB</div>
-    <div class="line" id="line3" style="margin:40px 0"></div>
-    <div class="tagline" id="cta-main" style="margin-top:0;font-size:72px;color:var(--fg);font-weight:400;font-family:'Instrument Serif',serif">Nächstes Ziel: KI-Engineer.</div>
-    <div class="role" id="cta-url" style="margin-top:50px;font-size:36px;letter-spacing:0.05em;text-transform:none">buechner-debug.github.io</div>
-  </div>
+  <section class="scene" id="s4">
+    <h2 class="goal" id="s4g">Nächstes Ziel:<br><em>KI-Engineer.</em></h2>
+    <span class="url" id="s4u">buechner-debug.github.io</span>
+  </section>
+
+  <div class="sig" id="sig"><span>Christopher Büchner</span><span>KI-Automation</span></div>
 </div>
-
 <script>
-  const canvas = document.getElementById('particles');
-  const ctx = canvas.getContext('2d');
-  canvas.width = 1080;
-  canvas.height = 1920;
+  const DURATION = 13000;
+  const HEAD = 'Ich baue Automationen, die Routinearbeit übernehmen.';
+  const $ = (id) => document.getElementById(id);
+  $('s2h').innerHTML = HEAD.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
+  const words = [...document.querySelectorAll('#s2h .w')];
+  const rows = [...document.querySelectorAll('#s3 .row')];
 
-  const particles = [];
-  for (let i = 0; i < 60; i++) {
-    particles.push({
-      x: Math.random() * 1080,
-      y: Math.random() * 1920,
-      r: Math.random() * 3 + 1,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3,
-      a: Math.random() * 0.3 + 0.1,
-    });
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  const p = (t, start, dur) => ease(clamp((t - start) / dur));
+  const out = (t, end, dur = 350) => 1 - p(t, end - dur, dur);
+  function show(el, k, dy = 40) {
+    el.style.opacity = k;
+    el.style.transform = `translateY(${(1 - k) * dy}px)`;
   }
 
-  function drawParticles() {
-    ctx.clearRect(0, 0, 1080, 1920);
-    for (const p of particles) {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0) p.x = 1080;
-      if (p.x > 1080) p.x = 0;
-      if (p.y < 0) p.y = 1920;
-      if (p.y > 1920) p.y = 0;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(200, 255, 77, ${p.a})`;
-      ctx.fill();
-    }
-    requestAnimationFrame(drawParticles);
+  window.render = function (t) {
+    const s1 = out(t, 3000);
+    $('s1').style.opacity = s1;
+    show($('s1e'), p(t, 150, 500));
+    show($('s1n'), p(t, 350, 650), 60);
+    $('s1r').style.transform = `scaleX(${p(t, 800, 600)})`;
+
+    $('s2').style.opacity = t >= 3000 ? out(t, 6600) : 0;
+    words.forEach((w, i) => show(w, p(t, 3100 + i * 140, 420), 30));
+
+    $('s3').style.opacity = t >= 6600 ? out(t, 10200) : 0;
+    show($('s3l'), p(t, 6650, 400), 20);
+    rows.forEach((r, i) => show(r, p(t, 6800 + i * 260, 500), 50));
+
+    $('s4').style.opacity = t >= 10200 ? 1 : 0;
+    show($('s4g'), p(t, 10250, 600), 60);
+    show($('s4u'), p(t, 10900, 500), 30);
+
+    $('sig').style.opacity = Math.min(p(t, 3000, 400), out(t, 10200, 300));
+  };
+  window.DURATION = DURATION;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+    $('reel').style.transform = `scale(${s})`;
   }
-  drawParticles();
-
-  function animate(el, props, duration, delay = 0) {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        el.style.transition = `all ${duration}ms cubic-bezier(0.16, 1, 0.3, 1)`;
-        Object.assign(el.style, props);
-        setTimeout(resolve, duration);
-      }, delay);
-    });
+  if (new URLSearchParams(location.search).has('capture')) {
+    render(0);
+  } else {
+    fit(); addEventListener('resize', fit);
+    let t0;
+    const loop = (now) => { t0 ??= now; render((now - t0) % (DURATION + 1500)); requestAnimationFrame(loop); };
+    document.fonts.ready.then(() => requestAnimationFrame(loop));
   }
-
-  async function playIntro() {
-    const initials = document.getElementById('initials');
-    const line1 = document.getElementById('line1');
-    const name1 = document.getElementById('name1');
-    const role1 = document.getElementById('role1');
-
-    await animate(initials, { opacity: '1', transform: 'scale(1)' }, 800, 300);
-    await animate(line1, { transform: 'scaleX(1)' }, 600, 200);
-    await animate(name1, { opacity: '1', transform: 'translateY(0)' }, 700, 100);
-    await animate(role1, { opacity: '1', transform: 'translateY(0)' }, 600, 200);
-    await new Promise((r) => setTimeout(r, 1200));
-  }
-
-  async function playWhat() {
-    document.getElementById('scene-intro').style.display = 'none';
-    const scene = document.getElementById('scene-what');
-    scene.style.display = 'flex';
-
-    const t1 = document.getElementById('tagline1');
-    const line2 = document.getElementById('line2');
-    const t2 = document.getElementById('tagline2');
-    const pills = document.querySelectorAll('#skills1 .skill-pill');
-
-    await animate(t1, { opacity: '1', transform: 'translateY(0)' }, 700, 200);
-    await animate(line2, { transform: 'scaleX(1)' }, 500, 100);
-    await animate(t2, { opacity: '1', transform: 'translateY(0)' }, 700, 100);
-
-    for (let i = 0; i < pills.length; i++) {
-      animate(pills[i], { opacity: '1', transform: 'scale(1)' }, 400, i * 80);
-    }
-    await new Promise((r) => setTimeout(r, pills.length * 80 + 400 + 800));
-  }
-
-  async function playCta() {
-    document.getElementById('scene-what').style.display = 'none';
-    const scene = document.getElementById('scene-cta');
-    scene.style.display = 'flex';
-
-    const i2 = document.getElementById('initials2');
-    const line3 = document.getElementById('line3');
-    const cta = document.getElementById('cta-main');
-    const url = document.getElementById('cta-url');
-
-    await animate(i2, { opacity: '1', transform: 'scale(1)' }, 800, 300);
-    await animate(line3, { transform: 'scaleX(1)' }, 500, 200);
-    await animate(cta, { opacity: '1', transform: 'translateY(0)' }, 700, 100);
-    await animate(url, { opacity: '1', transform: 'translateY(0)' }, 600, 300);
-    await new Promise((r) => setTimeout(r, 2000));
-  }
-
-  async function play() {
-    await playIntro();
-    await playWhat();
-    await playCta();
-  }
-
-  play();
-
-  // Scale to fit viewport
-  function fitReel() {
-    const reel = document.getElementById('reel');
-    const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
-    reel.style.transform = `scale(${scale})`;
-  }
-  fitReel();
-  window.addEventListener('resize', fitReel);
 </script>
+</body>
+</html>

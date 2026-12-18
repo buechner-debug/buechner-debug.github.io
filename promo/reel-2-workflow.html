@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Reel 2 · Workflow</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=block">
+<style>
+  /* 1080x1920 reel: the website's example workflow, played large. */
+  :root {
+    --paper: #f4f5f7; --surface: #ffffff; --ink: #15171c; --ink-2: #4a4f5c;
+    --line: #dcdfe5; --dot: #c5cad3; --accent: #4553d1; --accent-soft: #e7e9fb;
+    --ok: #17804a; --ok-soft: #e1f2e8;
+    --f-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --f-body: 'IBM Plex Sans', system-ui, sans-serif;
+    --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    color-scheme: light;
+  }
+  html, body { margin: 0; background: var(--paper); overflow: hidden; }
+  .reel {
+    width: 1080px; height: 1920px; position: relative; overflow: hidden;
+    background: var(--paper);
+    background-image: radial-gradient(var(--dot) 2px, transparent 2.4px);
+    background-size: 44px 44px;
+    color: var(--ink); font-family: var(--f-body);
+    transform-origin: top left;
+  }
+  .scene { position: absolute; left: 96px; right: 96px; top: 300px; bottom: 420px; display: flex; flex-direction: column; justify-content: center; }
+  .chip { align-self: flex-start; font: 500 30px/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 14px 18px; border-radius: 12px; }
+  .hook { margin: 40px 0 0; font: 600 128px/1 var(--f-display); letter-spacing: -0.03em; }
+  .hook-sub { margin: 36px 0 0; font: 400 44px/1.35 var(--f-body); color: var(--ink-2); }
+
+  .card { position: absolute; left: 72px; right: 72px; top: 280px; background: var(--surface); border: 2px solid var(--line); border-radius: 32px; padding: 44px; box-shadow: 0 30px 70px -30px rgb(20 23 30 / 0.25); }
+  .card__head { display: flex; align-items: center; gap: 20px; }
+  .card__head .chip { font-size: 24px; padding: 10px 14px; }
+  .card__title { font: 600 36px/1 var(--f-body); }
+  .mail { margin-top: 36px; border: 2px solid var(--accent); background: var(--accent-soft); border-radius: 20px; padding: 26px 30px; }
+  .mail b { display: block; font: 500 40px/1.2 var(--f-body); }
+  .mail span { display: block; margin-top: 8px; font: 400 28px/1.3 var(--f-mono); color: var(--ink-2); }
+  .chain { display: grid; gap: 36px; margin-top: 36px; }
+  .node { position: relative; display: grid; grid-template-columns: 150px 1fr 52px; align-items: center; gap: 16px; border: 2px solid var(--line); border-radius: 20px; padding: 26px 30px; background: var(--surface); }
+  .node + .node::before { content: ''; position: absolute; left: 92px; top: -38px; width: 4px; height: 34px; background: var(--line); }
+  .node.done + .node::before { background: var(--ok); }
+  .node.run { border-color: var(--accent); }
+  .kind { font: 500 26px/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+  .nm { font: 500 40px/1.1 var(--f-body); }
+  .st { width: 46px; height: 46px; border-radius: 50%; border: 5px solid var(--line); box-sizing: border-box; display: grid; place-items: center; }
+  .node.run .st { border-color: var(--accent); border-right-color: transparent; }
+  .node.done .st { border-color: var(--ok); background: var(--ok); }
+  .node.done .st::after { content: ''; width: 10px; height: 20px; border: solid #fff; border-width: 0 5px 5px 0; transform: translateY(-2px) rotate(45deg); }
+  .branches { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+  .br { position: relative; border: 2px dashed var(--line); border-radius: 18px; padding: 22px 20px; }
+  .br::before { content: ''; position: absolute; left: 50%; top: -38px; width: 4px; height: 34px; background: var(--line); }
+  .br b { display: block; font: 500 24px/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+  .br span { display: block; margin-top: 10px; font: 400 28px/1.25 var(--f-body); }
+  .br.hit { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
+  .br.hit::before { background: var(--ok); }
+  .br.hit b { color: var(--ok); }
+  .log { list-style: none; margin: 36px 0 0; padding: 26px 30px; background: var(--paper); border-radius: 18px; min-height: 196px; font: 400 27px/1.6 var(--f-mono); color: var(--ink-2); }
+  .log li { display: flex; gap: 22px; }
+  .log time { opacity: 0.7; }
+  .log .ok { color: var(--ok); }
+
+  .end-title { margin: 0; font: 600 120px/1 var(--f-display); letter-spacing: -0.03em; }
+  .end-sub { margin: 36px 0 0; font: 400 46px/1.35 var(--f-body); color: var(--ink-2); }
+  .url { margin-top: 64px; align-self: flex-start; font: 500 40px/1 var(--f-mono); color: #fff; background: var(--accent); padding: 26px 34px; border-radius: 16px; }
+</style>
+</head>
+<body>
+<div class="reel" id="reel">
+  <section class="scene" id="s1">
+    <span class="chip">Beispiel</span>
+    <h1 class="hook" id="hook">Eine E-Mail<br>kommt rein.</h1>
+    <p class="hook-sub" id="hooksub">Was passiert, wenn niemand sie sortieren muss?</p>
+  </section>
+
+  <div class="card" id="card">
+    <div class="card__head"><span class="chip">Beispiel</span><span class="card__title">Posteingang sortieren</span></div>
+    <div class="mail" id="mail"><b>Drucker im 2. OG druckt nicht</b><span>empfang@firma.example</span></div>
+    <div class="chain">
+      <div class="node" id="n0"><span class="kind">Trigger</span><span class="nm">Neue E-Mail</span><span class="st"></span></div>
+      <div class="node" id="n1"><span class="kind">KI</span><span class="nm">Anliegen erkennen</span><span class="st"></span></div>
+      <div class="node" id="n2"><span class="kind">Weiche</span><span class="nm">Nach Kategorie</span><span class="st"></span></div>
+    </div>
+    <div class="branches">
+      <div class="br" id="b0"><b>Rechnung</b><span>Ablegen</span></div>
+      <div class="br" id="b1"><b>Support</b><span>Ticket anlegen</span></div>
+      <div class="br" id="b2"><b>Termin</b><span>Antwort entwerfen</span></div>
+    </div>
+    <ol class="log" id="log"></ol>
+  </div>
+
+  <section class="scene" id="s3">
+    <h2 class="end-title" id="endt">So etwas<br>baue ich.</h2>
+    <p class="end-sub" id="ends">Mit n8n und Sprachmodellen.<br>Für Abläufe, die jeden Tag Zeit kosten.</p>
+    <span class="url" id="url">buechner-debug.github.io</span>
+  </section>
+</div>
+<script>
+  const DURATION = 15500;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  const p = (t, start, dur) => ease(clamp((t - start) / dur));
+  const out = (t, end, dur = 350) => 1 - p(t, end - dur, dur);
+  const show = (el, k, dy = 40) => { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; };
+
+  // node i runs from RUN[i][0] to RUN[i][1]
+  const RUN = [[3700, 4300], [4300, 5500], [5500, 5950]];
+  const LOG = [
+    [4300, '09:14:02', 'E-Mail von empfang@firma.example', false],
+    [5500, '09:14:03', 'Kategorie: Support (0,93)', false],
+    [6000, '09:14:03', 'Ticket #4812 angelegt', true],
+    [6250, '09:14:03', 'Ausgeführt in 1,7 s', true],
+  ];
+  const nodes = [$('n0'), $('n1'), $('n2')];
+  const branches = [$('b0'), $('b1'), $('b2')];
+
+  window.render = function (t) {
+    $('s1').style.opacity = out(t, 2900);
+    show($('hook'), p(t, 100, 600), 60);
+    show($('hooksub'), p(t, 700, 500), 30);
+
+    const card = t >= 2900 ? Math.min(p(t, 2900, 550), out(t, 10400)) : 0;
+    show($('card'), card, 80);
+    show($('mail'), p(t, 3250, 450), 30);
+
+    nodes.forEach((n, i) => {
+      const [a, b] = RUN[i];
+      n.classList.toggle('run', t >= a && t < b);
+      n.classList.toggle('done', t >= b);
+      const st = n.querySelector('.st');
+      st.style.transform = t >= a && t < b ? `rotate(${((t - a) / 700) * 360}deg)` : 'none';
+    });
+    const routed = t >= 5950;
+    branches.forEach((b, i) => {
+      b.classList.toggle('hit', routed && i === 1);
+      b.style.opacity = routed && i !== 1 ? 0.4 : 1;
+    });
+
+    const log = $('log');
+    const visible = LOG.filter(([at]) => t >= at);
+    if (log.childElementCount !== visible.length) {
+      log.replaceChildren(...visible.map(([, time, text, ok]) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<time>${time}</time><span${ok ? ' class="ok"' : ''}>${text}</span>`;
+        return li;
+      }));
+    }
+    [...log.children].forEach((li, i) => show(li, p(t, LOG[i][0], 250), 12));
+
+    $('s3').style.opacity = t >= 10400 ? 1 : 0;
+    show($('endt'), p(t, 10450, 600), 60);
+    show($('ends'), p(t, 11000, 500), 30);
+    show($('url'), p(t, 11600, 500), 30);
+  };
+  window.DURATION = DURATION;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+    $('reel').style.transform = `scale(${s})`;
+  }
+  if (new URLSearchParams(location.search).has('capture')) {
+    render(0);
+  } else {
+    fit(); addEventListener('resize', fit);
+    let t0;
+    const loop = (now) => { t0 ??= now; render((now - t0) % (DURATION + 1500)); requestAnimationFrame(loop); };
+    document.fonts.ready.then(() => requestAnimationFrame(loop));
+  }
+</script>
+</body>
+</html>
