@@ -1,9 +1,10 @@
 export default {
+  meta: { title: 'Christopher Büchner · KI-Automation' },
   nav: { skip: 'Zum Inhalt', can: 'Können', goal: 'Ziel', contact: 'Kontakt' },
   hero: {
     eyebrow: 'KI-Automation · Bad Lauchstädt',
     title: 'Ich baue Automationen, die Routinearbeit übernehmen.',
-    lede: 'Mit n8n und Sprachmodellen. Dahinter stehen über zehn Jahre IT-Praxis. Mein nächstes Ziel: KI-Engineer.',
+    lede: 'Mit n8n und Sprachmodellen, für Abläufe, die heute noch jemand von Hand erledigt.',
     cta: 'Schreib mir',
   },
   flow: {
@@ -30,8 +31,8 @@ export default {
   },
   can: {
     title: 'Was ich kann',
-    a: { title: 'KI-Automation', text: 'Abläufe aufnehmen, vereinfachen und als Workflow bauen: E-Mails, Formulare, Daten zwischen Tools. Sprachmodelle setze ich dort ein, wo Regeln allein nicht reichen.' },
-    b: { title: 'Web-Entwicklung', text: 'Websites und kleine Anwendungen, inklusive dieser Seite.' },
+    a: { title: 'KI-Automation', tools: 'n8n · Python · Sprachmodelle', text: 'Abläufe aufnehmen, vereinfachen und als Workflow bauen. Sprachmodelle setze ich dort ein, wo feste Regeln nicht reichen, etwa beim Einordnen von Anfragen.' },
+    b: { title: 'Web-Entwicklung', text: 'Websites und kleine Anwendungen, von der Oberfläche bis zur Datenbank.' },
     c: { title: 'IT-Praxis', text: 'Über zehn Jahre Support und Administration. Ich weiß, wo der Alltag in Firmen hakt, und baue Lösungen, die dort auch laufen.' },
   },
   goal: {

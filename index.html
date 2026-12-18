@@ -5,16 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Christopher Büchner · KI-Automation</title>
   <meta name="description" content="Christopher Büchner baut KI-Automationen mit n8n und Sprachmodellen. Über zehn Jahre IT-Praxis, nächstes Ziel: KI-Engineer." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="canonical" href="https://buechner-debug.github.io/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:url" content="https://buechner-debug.github.io/" />
   <meta property="og:title" content="Christopher Büchner · KI-Automation" />
   <meta property="og:description" content="Automationen, die Routinearbeit übernehmen. Mit n8n und Sprachmodellen." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://buechner-debug.github.io/" />
-  <link rel="canonical" href="https://buechner-debug.github.io/" />
+  <meta property="og:image" content="https://buechner-debug.github.io/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Christopher Büchner, KI-Automation: Beispiel-Workflow, der eine E-Mail erkennt und einsortiert." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Christopher Büchner",
+      "jobTitle": "KI-Automation",
+      "url": "https://buechner-debug.github.io/",
+      "email": "mailto:christopher.buechner@protonmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Bad Lauchstädt", "addressCountry": "DE" },
+      "knowsAbout": ["n8n", "Workflow-Automatisierung", "Sprachmodelle", "Python", "React", "Node.js", "IT-Support"],
+      "sameAs": ["https://github.com/buechner-debug"]
+    }
+  </script>
   <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)" />
   <script type="module" src="/src/js/main.js"></script>
 </head>
-<body>
+<body data-page="home">
   <a class="skip" href="#main" data-i18n="nav.skip">Zum Inhalt</a>
 
   <header class="bar">
@@ -25,7 +48,7 @@
         <a href="#goal" data-i18n="nav.goal">Ziel</a>
         <a href="#contact" data-i18n="nav.contact">Kontakt</a>
       </nav>
-      <button type="button" class="lang" id="lang" aria-label="Switch to English">EN</button>
+      <button type="button" class="lang" id="lang" aria-label="EN – English" lang="en">EN</button>
     </div>
   </header>
 
@@ -35,43 +58,56 @@
         <div class="hero__text">
           <p class="eyebrow" data-i18n="hero.eyebrow">KI-Automation · Bad Lauchstädt</p>
           <h1 data-i18n="hero.title">Ich baue Automationen, die Routinearbeit übernehmen.</h1>
-          <p class="lede" data-i18n="hero.lede">Mit n8n und Sprachmodellen. Dahinter stehen über zehn Jahre IT-Praxis. Mein nächstes Ziel: KI-Engineer.</p>
+          <p class="lede" data-i18n="hero.lede">Mit n8n und Sprachmodellen, für Abläufe, die heute noch jemand von Hand erledigt.</p>
           <div class="actions">
             <a class="btn btn--solid" href="#contact" data-i18n="hero.cta">Schreib mir</a>
             <a class="btn btn--line" href="https://github.com/buechner-debug" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
 
-        <figure class="flow" id="flow" aria-labelledby="flow-title">
+        <figure class="flow has-result" id="flow" aria-labelledby="flow-title">
           <figcaption class="flow__head">
             <span class="flow__tag" data-i18n="flow.tag">Beispiel</span>
             <span id="flow-title" class="flow__title" data-i18n="flow.title">Posteingang sortieren</span>
           </figcaption>
 
           <p class="flow__hint" id="flow-hint" data-i18n="flow.hint">E-Mail wählen und durchlaufen lassen:</p>
-          <div class="flow__inputs" role="radiogroup" aria-labelledby="flow-hint" id="flow-inputs"></div>
+          <div class="flow__inputs" role="radiogroup" aria-labelledby="flow-hint" id="flow-inputs">
+            <button type="button" class="mailpick" role="radio" aria-checked="true" tabindex="0" data-index="0"><span class="mailpick__subject">Rechnung Nr. 2026-118</span><span class="mailpick__from">buchhaltung@lieferant.example</span></button>
+            <button type="button" class="mailpick" role="radio" aria-checked="false" tabindex="-1" data-index="1"><span class="mailpick__subject">Drucker im 2. OG druckt nicht</span><span class="mailpick__from">empfang@firma.example</span></button>
+            <button type="button" class="mailpick" role="radio" aria-checked="false" tabindex="-1" data-index="2"><span class="mailpick__subject">Termin für ein Erstgespräch?</span><span class="mailpick__from">k.meyer@kunde.example</span></button>
+          </div>
 
           <ol class="flow__chain">
-            <li class="node" data-step="0">
+            <li class="node is-done" data-step="0">
               <span class="node__kind" data-i18n="flow.n0k">Trigger</span>
               <span class="node__name" data-i18n="flow.n0">Neue E-Mail</span>
               <span class="node__state" aria-hidden="true"></span>
             </li>
-            <li class="node" data-step="1">
+            <li class="node is-done" data-step="1">
               <span class="node__kind" data-i18n="flow.n1k">KI</span>
               <span class="node__name" data-i18n="flow.n1">Anliegen erkennen</span>
               <span class="node__state" aria-hidden="true"></span>
             </li>
-            <li class="node" data-step="2">
+            <li class="node is-done" data-step="2">
               <span class="node__kind" data-i18n="flow.n2k">Weiche</span>
               <span class="node__name" data-i18n="flow.n2">Nach Kategorie</span>
               <span class="node__state" aria-hidden="true"></span>
             </li>
           </ol>
 
-          <div class="flow__branches" id="flow-branches"></div>
+          <div class="flow__branches" id="flow-branches">
+            <div class="branch is-hit"><p class="branch__name">Rechnung</p><p class="branch__action">In „Rechnungen“ ablegen, Buchhaltung informieren</p></div>
+            <div class="branch"><p class="branch__name">Support</p><p class="branch__action">Ticket anlegen, Priorität setzen</p></div>
+            <div class="branch"><p class="branch__name">Termin</p><p class="branch__action">Antwortentwurf mit freien Zeiten</p></div>
+          </div>
 
-          <ol class="flow__log" id="flow-log" aria-live="polite"></ol>
+          <ol class="flow__log" id="flow-log" aria-live="polite">
+            <li><time>09:14:02</time><span>E-Mail von buchhaltung@lieferant.example</span></li>
+            <li><time>09:14:03</time><span>Kategorie: Rechnung (0,97)</span></li>
+            <li><time>09:14:03</time><span class="ok">PDF abgelegt, Buchhaltung benachrichtigt</span></li>
+            <li><time>09:14:03</time><span class="ok">Ausgeführt in 1,7 s</span></li>
+          </ol>
         </figure>
       </div>
     </section>
@@ -82,12 +118,12 @@
         <div class="skills">
           <article class="skill">
             <h3 data-i18n="can.a.title">KI-Automation</h3>
-            <p data-i18n="can.a.text">Abläufe aufnehmen, vereinfachen und als Workflow bauen: E-Mails, Formulare, Daten zwischen Tools. Sprachmodelle setze ich dort ein, wo Regeln allein nicht reichen.</p>
-            <p class="tools">n8n · Python · Sprachmodelle</p>
+            <p data-i18n="can.a.text">Abläufe aufnehmen, vereinfachen und als Workflow bauen. Sprachmodelle setze ich dort ein, wo feste Regeln nicht reichen, etwa beim Einordnen von Anfragen.</p>
+            <p class="tools" data-i18n="can.a.tools">n8n · Python · Sprachmodelle</p>
           </article>
           <article class="skill">
             <h3 data-i18n="can.b.title">Web-Entwicklung</h3>
-            <p data-i18n="can.b.text">Websites und kleine Anwendungen, inklusive dieser Seite.</p>
+            <p data-i18n="can.b.text">Websites und kleine Anwendungen, von der Oberfläche bis zur Datenbank.</p>
             <p class="tools">React · Next.js · Node.js · SQL</p>
           </article>
           <article class="skill">

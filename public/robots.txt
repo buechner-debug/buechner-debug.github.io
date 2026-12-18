@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://buechner-debug.github.io/sitemap.xml

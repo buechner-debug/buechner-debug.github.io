@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>OG-Bild</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=block">
+<style>
+  /* 1200x630 link preview in the site's look. Render: see promo/render.cjs header. */
+  body { margin: 0; }
+  .og { width: 1200px; height: 630px; box-sizing: border-box; padding: 72px; display: grid; grid-template-columns: 1fr 430px; gap: 56px; align-items: center;
+    background: #f4f5f7 radial-gradient(#c5cad3 1.4px, transparent 1.7px) 0 0 / 26px 26px; color: #15171c; font-family: 'IBM Plex Sans', sans-serif; }
+  .eyebrow { font: 500 20px/1 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #4553d1; }
+  h1 { margin: 22px 0 0; font: 600 76px/1 'Bricolage Grotesque', sans-serif; letter-spacing: -.03em; }
+  p { margin: 26px 0 0; font-size: 28px; line-height: 1.35; color: #4a4f5c; }
+  .url { margin-top: 34px; font: 500 22px/1 'IBM Plex Mono', monospace; color: #4553d1; }
+  .card { background: #fff; border: 1.5px solid #dcdfe5; border-radius: 20px; padding: 26px; box-shadow: 0 20px 50px -24px rgb(20 23 30 / .25); display: grid; gap: 14px; }
+  .node { display: grid; grid-template-columns: 84px 1fr 26px; align-items: center; gap: 10px; border: 1.5px solid #dcdfe5; border-radius: 12px; padding: 14px 16px; }
+  .k { font: 500 14px/1 'IBM Plex Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: #4a4f5c; }
+  .n { font: 500 21px/1.1 'IBM Plex Sans', sans-serif; }
+  .s { width: 24px; height: 24px; border-radius: 50%; background: #136c3e; display: grid; place-items: center; }
+  .s::after { content: ''; width: 5px; height: 10px; border: solid #fff; border-width: 0 3px 3px 0; transform: translateY(-1px) rotate(45deg); }
+  .hit { border: 1.5px solid #136c3e; background: #e1f2e8; border-radius: 12px; padding: 14px 16px; }
+  .hit b { display: block; font: 500 14px/1 'IBM Plex Mono', monospace; letter-spacing: .06em; color: #136c3e; }
+  .hit span { display: block; margin-top: 6px; font-size: 19px; }
+</style>
+</head>
+<body>
+<div class="og">
+  <div>
+    <div class="eyebrow">KI-Automation · Bad Lauchstädt</div>
+    <h1>Christopher Büchner</h1>
+    <p>Automationen, die Routinearbeit übernehmen. Mit n8n und Sprachmodellen.</p>
+    <div class="url">buechner-debug.github.io</div>
+  </div>
+  <div class="card">
+    <div class="node"><span class="k">Trigger</span><span class="n">Neue E-Mail</span><span class="s"></span></div>
+    <div class="node"><span class="k">KI</span><span class="n">Anliegen erkennen</span><span class="s"></span></div>
+    <div class="node"><span class="k">Weiche</span><span class="n">Nach Kategorie</span><span class="s"></span></div>
+    <div class="hit"><b>SUPPORT</b><span>Ticket #4812 angelegt</span></div>
+  </div>
+</div>
+</body>
+</html>

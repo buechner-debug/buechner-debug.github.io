@@ -1,9 +1,10 @@
 export default {
+  meta: { title: 'Christopher Büchner · AI automation' },
   nav: { skip: 'Skip to content', can: 'Skills', goal: 'Goal', contact: 'Contact' },
   hero: {
-    eyebrow: 'AI automation · Germany',
+    eyebrow: 'AI automation · Bad Lauchstädt, Germany',
     title: 'I build automations that take over routine work.',
-    lede: 'With n8n and language models, backed by more than ten years of hands-on IT. My next goal: AI engineer.',
+    lede: 'With n8n and language models, for processes that someone still handles by hand today.',
     cta: 'Write to me',
   },
   flow: {
@@ -30,8 +31,8 @@ export default {
   },
   can: {
     title: 'What I can do',
-    a: { title: 'AI automation', text: 'Mapping processes, simplifying them and building them as workflows: emails, forms, data between tools. I use language models where rules alone are not enough.' },
-    b: { title: 'Web development', text: 'Websites and small applications, including this one.' },
+    a: { title: 'AI automation', tools: 'n8n · Python · language models', text: 'Mapping processes, simplifying them and building them as workflows. I use language models where fixed rules fall short, for example when sorting incoming requests.' },
+    b: { title: 'Web development', text: 'Websites and small applications, from the interface to the database.' },
     c: { title: 'IT in practice', text: 'More than ten years of support and administration. I know where day-to-day work in companies gets stuck, and I build things that hold up there.' },
   },
   goal: {
